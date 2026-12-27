@@ -14,7 +14,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: zemd/js/.github/workflows/shared-ci.yml@9256be47f23f4c404b36ec1454d568bbc886fe2a # v4.0.7
+    uses: zemd/js/.github/workflows/shared-ci.yml@6d4aaf021c367ae4d65c3ac93dabfe9470235650 # v4.0.8
     permissions:
       contents: read
     with:
