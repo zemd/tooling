@@ -1,10 +1,10 @@
 import { GLOB_REACT, GLOB_TS, getWorkspacePackagePaths } from "@zemd/eslint-common";
 import type { Linter } from "eslint";
 import jsx from "./rules/jsx.ts";
-import react19 from "eslint-plugin-react-compiler";
+import hooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { isPackageExists } from "local-pkg";
-import type { ParserOptions } from "@typescript-eslint/parser";
+import parserTs, { type ParserOptions } from "@typescript-eslint/parser";
 import typescript from "@zemd/eslint-ts";
 import { relative } from "node:path";
 
@@ -90,6 +90,7 @@ function buildAutoRefreshConfigs(workspacePaths: string[], files: string[]): Arr
 
 type ReactOptions = {
   enableRefresh: false | "auto" | keyof typeof reactRefresh.configs;
+  /** Enable React Compiler diagnostics alongside the two core Hooks rules. Defaults to true. */
   enableReact19: boolean;
   files: string[];
   globals: Record<string, "readonly" | "writable" | "off">;
@@ -121,7 +122,7 @@ export function react({
           JSX: "readonly",
           ...opts.globals,
         },
-        parser: jsx.parser,
+        parser: parserTs,
         parserOptions: {
           ecmaFeatures: { modules: true, jsx: true },
           project: true,
@@ -136,7 +137,7 @@ export function react({
       plugins: {
         ...jsx.plugins,
         "react-refresh": reactRefresh,
-        "react-compiler": react19,
+        ...hooks.configs.flat.recommended.plugins,
       },
       settings: {
         "react-x": {
@@ -147,10 +148,11 @@ export function react({
       rules: {
         ...jsx.rules,
         ...(enableReact19
-          ? {
-              "react-compiler/react-compiler": "error", // from `eslint-plugin-react-compiler` package
-            }
-          : {}),
+          ? hooks.configs.flat.recommended.rules
+          : {
+              "react-hooks/rules-of-hooks": "error",
+              "react-hooks/exhaustive-deps": "warn",
+            }),
       },
     },
     ...refreshConfigs,

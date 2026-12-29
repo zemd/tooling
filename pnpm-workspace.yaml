@@ -39,7 +39,7 @@ minimumReleaseAgeExclude:
   - eslint-plugin-react-refresh@0.5.4
 trustPolicy: no-downgrade
 trustPolicyExclude:
-  # Required transitively by the official VS Code CLI and React compiler plugin.
+  # Required transitively by the official VS Code CLI.
   - semver@5.7.2 || 6.3.1
 allowBuilds:
   "@vscode/vsce-sign": true
@@ -57,8 +57,6 @@ overrides:
   source-map-js@>=1.0.0 <1.2.2: 1.2.2
   storybook@>=10.0.0 <10.6.2: 10.6.2
   zod@<4.6.6: 4.6.6
-  # eslint-plugin-react-compiler requires the Zod 3 function API.
-  zod@>=4.0.0 <4.6.6: 4.6.6
 permissions:
   tsdown:
     skills: true

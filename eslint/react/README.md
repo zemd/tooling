@@ -10,10 +10,9 @@ This package includes a set of ESLint configurations for React projects.
 | --------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | `eslint-plugin-react`             | React specific linting rules                                           | `recommended` and `jsx-runtime` rules. Additionally manually selected rules that were not included.                                | MIT     |
 | `eslint-plugin-jsx-a11y`          | Accessibility rules for JSX                                            | `recommended` rules.                                                                                                               | MIT     |
-| `eslint-plugin-react-hooks`       | Rules for React hooks                                                  | `recommended` rules.                                                                                                               | MIT     |
+| `eslint-plugin-react-hooks`       | Rules for React Hooks and React Compiler diagnostics                   | `recommended` rules by default.                                                                                                    | MIT     |
 | `eslint-plugin-react-hooks-extra` | Additional rules for React hooks                                       | `recommended` rules.                                                                                                               | MIT     |
 | `eslint-plugin-react-web-api`     | ESLint plugin for React to interact with Web APIs                      | `recommended` rules.                                                                                                               | MIT     |
-| `eslint-plugin-react-compiler`    | React 19 specific rules.                                               | At the moment there is only one rule exists.                                                                                       | MIT     |
 | `eslint-plugin-react-refresh`     | Validate that your components can safely be updated with Fast Refresh. | configurable option. By default, `recommended` rules and additionally configuration added for `vite`, `remix` and `react router 7` | MIT     |
 
 Additionally, this package includes the [`@zemd/eslint-ts`](https://www.npmjs.com/package/@zemd/eslint-ts) and [`@zemd/eslint-js`](https://www.npmjs.com/package/@zemd/eslint-js) rules.
@@ -34,6 +33,12 @@ import react from "@zemd/eslint-react"; // <- this will import all rules includi
 
 export default [...react()];
 ```
+
+React Compiler diagnostics now use individual `react-hooks/*` rule IDs. Update any
+`react-compiler/react-compiler` overrides or inline suppressions to use the
+[corresponding Hooks rules](https://react.dev/reference/eslint-plugin-react-hooks).
+Use `react({ enableReact19: false })` to keep only `rules-of-hooks` and
+`exhaustive-deps` from the Hooks plugin.
 
 ### More Advanced Setup
 
